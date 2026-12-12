@@ -1,0 +1,65 @@
+{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T14:00:24+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:ff53ebdb8c7ab232",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật priority P1/P2/P3, luật escalate và ví dụ vào prompt (priority v1 chỉ 40%); giảm temperature 0.2->0.1",
+      "created_at": "2026-12-12T14:01:04+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:58c3a16e11269fc1",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T14:01:27+00:00",
+      "langfuse_version": 3
+    }
+  ],
+  "labels": {
+    "production": 2
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T14:00:25+00:00",
+      "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T14:01:12+00:00",
+      "reason": "promoted rel-f6e9d3e108"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T14:01:40+00:00",
+      "reason": "override-promoted rel-ff9ef7e44d"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T14:01:50+00:00",
+      "reason": "rollback: Hotfix v3 gay tool_error 100%, quay ve v2 on dinh (INC-2604)"
+    }
+  ]
+}

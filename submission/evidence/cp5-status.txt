@@ -1,0 +1,11 @@
+production -> v2 sha256:ff53ebdb8c7ab232 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:ff53ebdb8c7ab232 logix-mini release/bundles/v2.yaml | v2: thêm luật priority P1/P2/P3, luật escalate và ví dụ vào prompt (priority v1 chỉ 40%); giảm temperature 0.2->0.1 <- production
+  v3 sha256:58c3a16e11269fc1 logix-mini release/bundles/v3-hotfix.yaml | Đồng bộ naming camelCase theo Order API v2
+
+Audit gần nhất:
+  2026-12-12T14:01:05+00:00 rel-7b94508d8f INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T14:01:12+00:00 rel-f6e9d3e108 PASS         promoted           v2 -> production v2
+  2026-12-12T14:01:27+00:00 rel-67ea550b34 FAIL         blocked            v3 -> production v2
+  2026-12-12T14:01:40+00:00 rel-ff9ef7e44d FAIL         override-promoted  v3 -> production v3
+  2026-12-12T14:01:51+00:00 rel-def1b358a3 ROLLBACK     rolled-back        v2 -> production v2
