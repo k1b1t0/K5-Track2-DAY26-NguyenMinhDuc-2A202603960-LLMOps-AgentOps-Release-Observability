@@ -8,7 +8,7 @@
 
 - Họ tên: Nguyễn Minh Đức
 - MSSV (trùng `student.yaml`): 2A202603960
-- Email:
+- Email: nguyenminhduc2882005@gmail.com
 - Link repository: https://github.com/k1b1t0/K5-Track2-DAY26-NguyenMinhDuc-2A202603960-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`): ds-bc2e586331 (peak: ds-aa83ed463b)
 - Hệ điều hành / Python: Linux (Arch/Omarchy) / Python 3.15
@@ -25,7 +25,7 @@
 - Trường nào nằm trong digest, trường nào không, vì sao: digest gồm model, params, prompt, tools (quyết định hành vi). name, description, commit_message không vào digest vì chỉ là mô tả, đổi chúng không đổi hành vi.
 - Metric baseline v1: score 63.3% (category 90.0%, priority 40.0%, escalate 60.0%), json_valid 95.0%, tool_error 0.0%, p95 1082 ms, cost/item $0.000064.
 - Field yếu nhất: priority (40.0%). 2 trace minh họa (version `v1-417e8368`): ticket T005, trace `99d3bf45426d1883b6042754be4ba4ba`, output priority=P3 sai; ticket T012, trace `7b33ec4a4eef3970f5742fc2fdb97f06`, output priority=P3 sai. Tổng 12/20 ticket sai priority.
-- Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký: TODO tự thử `eval --label production` sau khi sửa; CLI báo digest khác và từ chối chạy, vì version trong registry phải bất biến để rollback khôi phục đúng thứ đã chạy.
+- Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký: tôi thử sửa bundle đã đăng ký (đổi temperature, vì v1 không còn là production nên thử trên v2) rồi chạy `eval --label production`: CLI báo "digest sha256:8dac44b8f988b23a khác sha256:ff53ebdb8c7ab232 trong registry" và từ chối chạy (`submission/evidence/cp2-tamper-v1.txt`), sau đó đã hoàn tác bằng git. Lý do: vì version trong registry phải bất biến để rollback khôi phục đúng thứ đã chạy.
 
 ## 4. CP3 — Eval gate
 
@@ -48,7 +48,7 @@
 
 - Đánh đổi: p95 ×1.05 (giới hạn 1.3), cost ×1.30 (giới hạn 2.0); cả hai trong ngưỡng.
 - Release `paused`: rel-7b94508d8f (judge_coverage 75% < 90%); `promoted`: rel-f6e9d3e108. Evidence: `submission/reports/rel-*-gate.json`.
-- Link PR có check `eval-gate` xanh: (dán link PR vào đây)
+- Link PR có check `eval-gate` xanh: PR #1: https://github.com/k1b1t0/K5-Track2-DAY26-NguyenMinhDuc-2A202603960-LLMOps-AgentOps-Release-Observability/pull/1 (xem trạng thái check trong ảnh `github-pr1.jpg`)
 - So sánh trace v1 và v2 trên cùng ticket T005: v1 `99d3bf45426d1883b6042754be4ba4ba` (priority sai) vs v2 `adc1a8c8e961b19c8b641a4cb783ec28` (priority đúng). Ticket T012: v1 `7b33ec4a4eef3970f5742fc2fdb97f06` vs v2 `8c4b44b5155557ffab95ba2daab66552`.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -59,24 +59,32 @@
 - **Nếu policy chỉ có ngưỡng tuyệt đối**: tool_error_rate=1.0 vẫn vượt 0.05 nên bị bắt; nhưng score 78.3% có thể lọt nếu ngưỡng tuyệt đối thấp, và p95 tăng ×1.9 không bắt được nếu không có check tương đối.
 - **Override:** reason "Sales yêu cầu lên gấp...", ticket INC-2603. Kiểm soát: chỉ override có tên trong allowed_overrides, bắt buộc reason+ticket, cần người thứ hai duyệt, ghi audit, tự hết hạn và có kế hoạch rollback.
 - **Rollback:** `rollback --to-version 2 --reason ... --ticket INC-2604`, mất vài giây; chỉ dời nhãn production, không build/deploy lại.
-- **Phòng ngừa:** bạn sẽ đổi gì trong policy/quy trình:
-- Link PR có check `eval-gate` đỏ:
+- **Phòng ngừa:** thêm check tool-schema contract test với backend trước khi merge; giữ các ngưỡng tương đối (score_drop, p95) vì bắt được lỗi mà ngưỡng tuyệt đối bỏ lọt; override cần người duyệt thứ hai và tự hết hạn; canary 5% trước khi promote toàn bộ; cảnh báo production khi tool_error_rate > 5%.
+- Link PR (PR #1 của repo, nhánh nguyenminhduc → main): https://github.com/k1b1t0/K5-Track2-DAY26-NguyenMinhDuc-2A202603960-LLMOps-AgentOps-Release-Observability/pull/1 (ảnh: `submission/evidence/github-pr1.jpg`). Lưu ý: tôi mở một PR gộp toàn bộ công việc thay vì tách PR riêng cho v2 và hotfix.
 
 ## 7. Bonus (bỏ trống nếu không làm)
 
-- B1 — Canary: test bạn tự viết kiểm tra điều gì; vì sao hash ổn định theo session_id vẫn chưa đủ:
-- B2 — Drift: PSI, mức cảnh báo, metric production trên dữ liệu cao điểm thay đổi thế nào, ngưỡng cảnh báo đề xuất:
+- B1 — Canary: `tests/test_my_canary.py` kiểm tra (1) session đã gán giữ nguyên cohort khi tăng tỉ lệ 5%→50%, (2) sau `abort` session mới vào stable và trả về đúng danh sách session canary đã sắp xếp để drain. Hash ổn định theo session_id vẫn chưa đủ vì tỉ lệ đổi làm ngưỡng bucket đổi: session có bucket 5–24 sẽ chuyển từ stable sang canary giữa chừng nếu mỗi lượt đánh giá lại; cần lưu assignment một lần.
+- B2 — Drift: PSI = 0.7422 → mức `drift` (giao_tre tăng 25%→57.5%, hang_hong giảm 30%→5%). Bundle không đổi (v2) nhưng score trên dữ liệu peak là 90.0% (cat 90.0, pri 90.0, esc 90.0) so với 88.3% trên dữ liệu thường, nên metric vẫn đổi do phân phối đầu vào. Đề xuất: cảnh báo khi PSI > 0.2 kéo dài nhiều ngày liên tiếp hoặc kèm sụt metric, để tránh báo động giả vì dao động theo mùa.
 
 ## 8. Khó khăn và cách xử lý
 
-- Lỗi đã gặp (log đã che key), nguyên nhân, cách xử lý:
+- Lỗi đã gặp: (1) `.env` ban đầu điền sai Langfuse key (dùng chuỗi mẫu), sửa bằng cách tạo lại API key trong Project Settings; (2) endpoint cũ `/api/public/traces` của Langfuse trả 410, dùng `/api/public/v2/observations` để lấy trace id; (3) lọc Langfuse theo `Version = v1` ra 0 kết quả vì version thực tế là `v1-417e8368`, phải lọc đúng chuỗi hoặc dùng "contains".
 
 ## 9. Tự đánh giá
 
-- Điểm tự chấm theo `RUBRIC.md` (C1–C6, bonus):
-- Điều bạn học được nhiều nhất:
+- Điểm tự chấm theo `RUBRIC.md` (C1–C6, bonus): hoàn thành CP1–CP5 và cả hai bonus; còn thiếu check xanh/đỏ riêng cho từng PR nên tự chấm trừ phần CP4/CP5 liên quan PR.
+- Điều bạn học được nhiều nhất: gate tương đối so với baseline và nhãn di động có audit giúp phát hành và rollback an toàn; rollback chỉ là dời nhãn.
 
 ## 10. Tài liệu tham khảo
 
-- Tài liệu đã dùng:
-- Công cụ AI đã dùng, dùng cho phần nào:
+- Tài liệu đã dùng: slide Day26, README/CHECKPOINTS của lab, tài liệu Langfuse và Google ADK.
+- Công cụ AI đã dùng, dùng cho phần nào: trợ lý AI Antigravity hỗ trợ viết code TODO (bundle/gate/release/canary/drift/CP1), chạy lệnh CLI và soạn nháp báo cáo; tôi đã đọc và kiểm tra lại kết quả.
+
+## Phụ lục — Ảnh bằng chứng (`submission/evidence/`)
+
+- `langfuse-dashboard.png`: tổng quan trace trên Langfuse.
+- `langfuse-v1.png`, `langfuse-v2.png`, `langfuse-v3.png`: lọc trace theo version (`v1-417e8368`: 90 trace; `v2-ff53ebdb`: 100 trace; `v3-58c3a16e`: 20 trace).
+- `pr-eval-gate-green.png`: workflow `eval-gate` xanh (11 test pass, gate không lỗi).
+- `pr-eval-gate-red.jpg`: workflow `eval-gate` đỏ ở bước "Eval gate cho các bundle trong PR" (exit code 1) — đây là lần chạy gate trên `release/bundles/v1.yaml` (trùng production nên gate từ chối), không phải run riêng cho `v3-hotfix.yaml`; việc chặn hotfix được chứng minh bằng `cp5-blocked.txt` và audit log.
+- `github-pr1.jpg`: PR #1.

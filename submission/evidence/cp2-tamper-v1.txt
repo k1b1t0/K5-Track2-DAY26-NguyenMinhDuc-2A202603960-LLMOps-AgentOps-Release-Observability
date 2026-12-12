@@ -1,0 +1,1 @@
+File release/bundles/v2.yaml đã bị sửa sau khi đăng ký: digest sha256:8dac44b8f988b23a khác sha256:ff53ebdb8c7ab232 trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
