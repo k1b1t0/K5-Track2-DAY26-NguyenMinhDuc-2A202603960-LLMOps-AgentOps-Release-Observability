@@ -80,3 +80,11 @@
 
 - Tài liệu đã dùng: slide Day26, README/CHECKPOINTS của lab, tài liệu Langfuse và Google ADK.
 - Công cụ AI đã dùng, dùng cho phần nào: trợ lý AI Antigravity hỗ trợ viết code TODO (bundle/gate/release/canary/drift/CP1), chạy lệnh CLI và soạn nháp báo cáo; tôi đã đọc và kiểm tra lại kết quả.
+
+## Phụ lục — Ảnh bằng chứng (`submission/evidence/`)
+
+- `langfuse-dashboard.png`: tổng quan trace trên Langfuse.
+- `langfuse-v1.png`, `langfuse-v2.png`, `langfuse-v3.png`: lọc trace theo version (`v1-417e8368`: 90 trace; `v2-ff53ebdb`: 100 trace; `v3-58c3a16e`: 20 trace).
+- `pr-eval-gate-green.png`: workflow `eval-gate` xanh (11 test pass, gate không lỗi).
+- `pr-eval-gate-red.jpg`: workflow `eval-gate` đỏ ở bước "Eval gate cho các bundle trong PR" (exit code 1) — đây là lần chạy gate trên `release/bundles/v1.yaml` (trùng production nên gate từ chối), không phải run riêng cho `v3-hotfix.yaml`; việc chặn hotfix được chứng minh bằng `cp5-blocked.txt` và audit log.
+- `github-pr1.jpg`: PR #1.
