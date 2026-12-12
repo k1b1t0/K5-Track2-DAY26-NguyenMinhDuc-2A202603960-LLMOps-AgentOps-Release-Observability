@@ -8,7 +8,7 @@
 
 - Họ tên: Nguyễn Minh Đức
 - MSSV (trùng `student.yaml`): 2A202603960
-- Email:
+- Email: nguyenminhduc2882005@gmail.com
 - Link repository: https://github.com/k1b1t0/K5-Track2-DAY26-NguyenMinhDuc-2A202603960-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`): ds-bc2e586331 (peak: ds-aa83ed463b)
 - Hệ điều hành / Python: Linux (Arch/Omarchy) / Python 3.15
