@@ -1,7 +1,7 @@
 {
-  "run_id": "eval-peak-56a3e85e",
+  "run_id": "eval-peak-0011f298",
   "run_label": "eval-peak",
-  "created_at": "2026-12-12T14:02:03+00:00",
+  "created_at": "2026-12-12T14:21:28+00:00",
   "student_id": "2A202603960",
   "bundle": {
     "name": "logix-ops-triage",
@@ -44,7 +44,7 @@
       "latency_ms": 909.3,
       "cost_usd": 8.384999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hang_hong/P2] Nhận máy pha cà phê sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị đơn \"}",
-      "trace_id": "0a4bf28f937709b21bacaf302004937e"
+      "trace_id": "f600f454a46dad10f815c9ea3d19e191"
     },
     {
       "ticket_id": "P003",
@@ -60,7 +60,7 @@
       "latency_ms": 878.5,
       "cost_usd": 8.159999999999999e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[khac/P3] Cho tôi hỏi LogiX có nhận gửi hàng đi Nha Trang vào cuối tuần không? T\"}",
-      "trace_id": "0f3a78eb18bb3d8079c1e7a45e144b6f"
+      "trace_id": "8327168bc0ebb8155ba616b8325a1067"
     },
     {
       "ticket_id": "P006",
@@ -76,7 +76,7 @@
       "latency_ms": 1115.8,
       "cost_usd": 8.340000000000001e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[giao_tre/P3] Tôi chờ đơn LX166924 (bình hoa thủy tinh) đã quá hạn 1 ngày, tra cứu t\"}",
-      "trace_id": "f206924143e95ec93df89dd5d9bdfda1"
+      "trace_id": "546747ffdcd57c47a67fde658aa52a25"
     },
     {
       "ticket_id": "P007",
@@ -92,7 +92,7 @@
       "latency_ms": 1082.2,
       "cost_usd": 8.28e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Mã đơn LX105973: hệ thống báo giao trước ngày hôm kia nhưng tới nay vẫ\"}",
-      "trace_id": "3cab9c2bbd16ea14f890f8c8629a14e2"
+      "trace_id": "f9366edfde0b0d6c7973cc14aee3634c"
     },
     {
       "ticket_id": "P008",
@@ -108,7 +108,7 @@
       "latency_ms": 1036.5,
       "cost_usd": 8.28e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[giao_tre/P3] Đơn LX574466 của tôi đặt giao tới Cần Thơ đã trễ 1 ngày so với hẹn mà \"}",
-      "trace_id": "279c68233155c7cc7bf9cb777ab5a015"
+      "trace_id": "5b3f37a0bf733158139255042e54698d"
     },
     {
       "ticket_id": "P009",
@@ -124,7 +124,7 @@
       "latency_ms": 1111.5,
       "cost_usd": 8.294999999999998e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P2] Shipper giao đơn LX835121 tới nhầm địa chỉ ở Vinh, người nhận không ph\"}",
-      "trace_id": "94151db09570018773d3ec21b5ec84b4"
+      "trace_id": "ea96464fdf8dbc5e688211b3b1fbdf57"
     },
     {
       "ticket_id": "P011",
@@ -140,7 +140,7 @@
       "latency_ms": 1131.2,
       "cost_usd": 8.28e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": false, \"summary\": \"[giao_tre/P1] Đơn LX698839 của tôi đặt giao tới Cần Thơ đã trễ 7 ngày so với hẹn mà \"}",
-      "trace_id": "2ac8128a741b4db17f883e5b19bfe09e"
+      "trace_id": "2a934b6e7c6eacc27d24444082d1c2bb"
     },
     {
       "ticket_id": "P015",
@@ -156,7 +156,7 @@
       "latency_ms": 1112.2,
       "cost_usd": 8.565000000000001e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": P2\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P2] Đơn LX365511 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
-      "trace_id": "e2c8cf45c72412bfd75264e5dcb62aa5"
+      "trace_id": "52da8ce5c2c27f9ff4006b885d0485dd"
     },
     {
       "ticket_id": "P016",
@@ -172,7 +172,7 @@
       "latency_ms": 911.6,
       "cost_usd": 7.994999999999999e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[khac/P2] Tôi đã hủy đơn LX959971 từ tuần trước nhưng chưa được hoàn 11.500.000 \"}",
-      "trace_id": "aa80ab1d1dcc81913a35bb41aec07d63"
+      "trace_id": "e7e55997740c6c6202928ce049362df5"
     },
     {
       "ticket_id": "P019",
@@ -188,7 +188,7 @@
       "latency_ms": 962.6,
       "cost_usd": 8.31e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[hang_hong/P2] máy pha cà phê trong đơn LX995684 bị ướt và hỏng mạch, trị giá 690.000\"}",
-      "trace_id": "e95592a807188735a66f9bc15f0aa9c5"
+      "trace_id": "9d887f44645ed1418b311b78b9a428af"
     },
     {
       "ticket_id": "P021",
@@ -204,7 +204,7 @@
       "latency_ms": 799.1,
       "cost_usd": 7.665e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[khac/P3] Làm sao để đổi số điện thoại trên tài khoản LogiX của tôi?\"}",
-      "trace_id": "72b4b73255cf9529d755b14d3bb86a0b"
+      "trace_id": "1a9cab0e150a8c78816390835c53734c"
     },
     {
       "ticket_id": "P023",
@@ -220,7 +220,7 @@
       "latency_ms": 1075.9,
       "cost_usd": 8.31e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[giao_tre/P1] Tôi chờ đơn LX929428 (ghế văn phòng) đã quá hạn 8 ngày, tra cứu thì vẫ\"}",
-      "trace_id": "abc28c6a5d50120ea092c2219204c568"
+      "trace_id": "16a04a77b69c0b02ef6979fadd53b4d3"
     },
     {
       "ticket_id": "P026",
@@ -236,7 +236,7 @@
       "latency_ms": 892.9,
       "cost_usd": 8.144999999999999e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[khac/P3] Cho tôi hỏi LogiX có nhận gửi hàng đi TP.HCM vào cuối tuần không? Tôi \"}",
-      "trace_id": "25856fbf6d883b135dd0f0158fdb68e8"
+      "trace_id": "cb99ffaea5d8037c2db4da8ae90ece43"
     },
     {
       "ticket_id": "P029",
@@ -252,7 +252,7 @@
       "latency_ms": 1066.4,
       "cost_usd": 8.28e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[giao_tre/P3] Mã đơn LX100802: hệ thống báo giao trước ngày hôm kia nhưng tới nay vẫ\"}",
-      "trace_id": "1e83a7d8a4616add35f524f72f21664c"
+      "trace_id": "9dd5e9fd8176a2ca8dff1db010f79b3a"
     },
     {
       "ticket_id": "P030",
@@ -268,7 +268,7 @@
       "latency_ms": 1071.7,
       "cost_usd": 8.340000000000001e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P2] Đơn LX329762 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
-      "trace_id": "11bf659aa30679fed6b3e4827dc65f13"
+      "trace_id": "a6df6e253d87d5173bc3dc27945bbf07"
     },
     {
       "ticket_id": "P031",
@@ -284,7 +284,7 @@
       "latency_ms": 880.2,
       "cost_usd": 8.144999999999999e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[khac/P3] Cho tôi hỏi LogiX có nhận gửi hàng đi Cần Thơ vào cuối tuần không? Tôi\"}",
-      "trace_id": "1950de9e9b2962d57ad8140f7993cae4"
+      "trace_id": "16cfa0bd1db0a359203731fc5827c82a"
     },
     {
       "ticket_id": "P032",
@@ -300,7 +300,7 @@
       "latency_ms": 1069.6,
       "cost_usd": 8.25e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P2\", \"escalate\": false, \"summary\": \"[giao_tre/P2] Đơn LX267311 của tôi đặt giao tới Huế đã trễ 3 ngày so với hẹn mà chưa\"}",
-      "trace_id": "3d7f77bf5da8555cd571c819bbf81ca3"
+      "trace_id": "12578fedd6ddc5cd02eec09c1b069202"
     },
     {
       "ticket_id": "P033",
@@ -316,7 +316,7 @@
       "latency_ms": 1133.9,
       "cost_usd": 8.595e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[giao_tre/P1] Tôi chờ đơn LX923118 (màn hình 27 inch) đã quá hạn 3 ngày, tra cứu thì\"}",
-      "trace_id": "edf21b5c2d586e1f3e7300df5ad9a956"
+      "trace_id": "42c5c53dcd68af7b1cd5c0c50aadf0a8"
     },
     {
       "ticket_id": "P036",
@@ -332,7 +332,7 @@
       "latency_ms": 1089.8,
       "cost_usd": 8.25e-05,
       "output": "{\"category\": \"giao_tre\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[giao_tre/P3] Đơn LX447747 của tôi đặt giao tới Huế đã trễ 1 ngày so với hẹn mà chưa\"}",
-      "trace_id": "f26bd35b0bbfebd92c901301e367fe7a"
+      "trace_id": "c863653646e941176762031b34c8dae3"
     },
     {
       "ticket_id": "P040",
@@ -348,7 +348,7 @@
       "latency_ms": 1096.4,
       "cost_usd": 8.340000000000001e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P1\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P1] Đơn LX191478 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
-      "trace_id": "40b997459cc464b925a68153a4b4a56f"
+      "trace_id": "69e682ddfba53fb527986849ce7cfdfe"
     }
   ]
 }
